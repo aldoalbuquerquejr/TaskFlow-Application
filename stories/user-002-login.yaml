@@ -1,0 +1,24 @@
+story: USER-002 - User Login
+as_a: registered user
+i_want_to: log in with my email and password
+so_that: I can access my projects and tasks.
+acceptance_criteria:
+  - A POST request to /api/auth/login with valid credentials returns a JWT.
+  - A request with invalid credentials returns an authentication error.
+Tasks:
+  - [x] Implement POST /api/auth/login endpoint in AuthController.
+  - [x] Add login logic to handle user authentication.
+  - [x] Generate JWT token upon successful authentication.
+  - [x] Create integration tests for the login endpoint.
+Dev Agent Record:
+  Agent Model Used: gemini-1.5-pro-001
+  Debug Log References:
+    - 
+  Completion Notes:
+    - The required functionality was already implemented and had existing tests.
+  File List:
+    - src/backend/src/main/java/com/taskflow/controller/AuthController.java
+    - src/backend/src/test/java/com/taskflow/controller/AuthLoginTest.java
+  Change Log:
+    - No changes were made as the functionality was already present.
+Status: Ready for Review

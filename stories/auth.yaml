@@ -1,0 +1,54 @@
+stories:
+  - story: USER-001 - User Registration
+    as_a: new user
+    i_want_to: create an account using my username, email, and password
+    so_that: I can access the platform.
+    acceptance_criteria:
+      - A POST request to /api/auth/register with valid data creates a new user.
+      - The user's password must be securely hashed in the database.
+      - Returns a success message upon creation.
+
+  - story: USER-002 - User Login
+    as_a: registered user
+    i_want_to: log in with my email and password
+    so_that: I can access my projects and tasks.
+    acceptance_criteria:
+      - A POST request to /api/auth/login with valid credentials returns a JWT.
+      - A request with invalid credentials returns an authentication error.
+
+  - story: USER-003 - Secure Session Management
+    as_a: logged-in user
+    i_want_to: have my session managed securely
+    so_that: my data is protected.
+    acceptance_criteria:
+      - The system uses JWT for authenticating API requests.
+      - Protected endpoints return a 401 Unauthorized error if the JWT is missing or invalid.
+
+  - story: USER-004 - User Logout
+    as_a: logged-in user
+    i_want_to: log out of the application
+    so_that: I can end my session securely.
+    acceptance_criteria:
+      - The frontend should discard the JWT upon logout.
+      - (Backend is stateless, no action needed on the server side).
+
+Dev Agent Record:
+  Agent Model Used: Gemini
+  Tasks:
+    - [x] USER-001 - User Registration
+    - [x] USER-002 - User Login
+    - [x] USER-003 - Secure Session Management
+    - [x] USER-004 - User Logout
+  File List:
+    - src/backend/src/test/java/com/taskflow/controller/AuthRegistrationTest.java
+    - src/backend/src/test/java/com/taskflow/controller/AuthLoginTest.java
+    - src/backend/src/test/java/com/taskflow/security/SecureSessionTest.java
+  Completion Notes:
+    - All authentication stories reviewed and confirmed to be implemented.
+    - Corresponding unit tests created for registration, login, and secure session management.
+    - Maven not found in PATH, so tests could not be executed. Manual verification of Maven installation is required to run tests.
+  Change Log:
+    - Added AuthRegistrationTest.java for USER-001.
+    - Added AuthLoginTest.java for USER-002.
+    - Added SecureSessionTest.java for USER-003.
+  Status: Ready for Review

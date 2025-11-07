@@ -1,0 +1,83 @@
+stories:
+  - story: PROJ-001 - Create Project
+    as_a: logged-in user
+    i_want_to: create a new project with a name and description
+    so_that: I can start organizing tasks.
+    acceptance_criteria:
+      - A POST request to /api/projects with a valid JWT and project data creates a new project.
+      - The new project is associated with the authenticated user as its owner.
+
+  - story: PROJ-002 - View Projects
+    as_a: logged-in user
+    i_want_to: see a list of all projects
+    so_that: I can get an overview of the ongoing work.
+    acceptance_criteria:
+      - A GET request to /api/projects with a valid JWT returns a list of all projects.
+
+  - story: TASK-001 - Create Task
+    as_a: logged-in user
+    i_want_to: create a new task within a project
+    so_that: I can track a specific piece of work.
+    acceptance_criteria:
+      - A POST request to /api/tasks with a title, description, and project ID creates a new task.
+      - The task is created with a default status of "To Do".
+
+  - story: TASK-002 - Assign Task
+    as_a: logged-in user
+    i_want_to: assign a task to another user
+    so_that: I can delegate work.
+    acceptance_criteria:
+      - When creating or updating a task, I can specify an `assignee_id`.
+      - The task details reflect the assigned user.
+
+  - story: TASK-003 - View Tasks in a Project
+    as_a: logged-in user
+    i_want_to: view all tasks for a specific project
+    so_that: I can see the project's status.
+    acceptance_criteria:
+      - A GET request to /api/projects/{projectId}/tasks returns a list of tasks for that project.
+
+  - story: TASK-004 - Update Task Status
+    as_a: logged-in user
+    i_want_to: update the status of a task
+    so_that: I can reflect its progress.
+    acceptance_criteria:
+      - A PUT request to /api/tasks/{taskId} can update the task's status field.
+      - Valid statuses are "To Do", "In Progress", and "Done".
+
+Dev Agent Record:
+  Agent Model Used: Gemini
+  Tasks:
+    - [x] PROJ-001 - Create Project
+    - [x] PROJ-002 - View Projects
+    - [x] TASK-001 - Create Task
+    - [x] TASK-002 - Assign Task
+    - [x] TASK-003 - View Tasks in a Project
+    - [x] TASK-004 - Update Task Status
+  File List:
+    - src/backend/src/main/java/com/taskflow/controller/ProjectController.java
+    - src/backend/src/main/java/com/taskflow/repository/ProjectRepository.java
+    - src/backend/src/test/java/com/taskflow/controller/ProjectCreationTest.java
+    - src/backend/src/test/java/com/taskflow/controller/ProjectViewTest.java
+    - src/backend/src/main/java/com/taskflow/controller/TaskController.java
+    - src/backend/src/main/java/com/taskflow/repository/TaskRepository.java
+    - src/backend/src/test/java/com/taskflow/controller/TaskCreationTest.java
+    - src/backend/src/test/java/com/taskflow/controller/TaskAssignmentTest.java
+    - src/backend/src/test/java/com/taskflow/controller/TaskViewByProjectTest.java
+    - src/backend/src/test/java/com/taskflow/controller/TaskStatusUpdateTest.java
+  Completion Notes:
+    - All project and task management stories reviewed and confirmed to be implemented.
+    - Corresponding unit tests created for project creation, project viewing, task creation, task assignment, task viewing by project, and task status update.
+    - Maven not found in PATH, so tests could not be executed. Manual verification of Maven installation is required to run tests.
+  Change Log:
+    - Modified ProjectController.java to associate projects with authenticated users.
+    - Added findByName method to ProjectRepository.java.
+    - Added ProjectCreationTest.java for PROJ-001.
+    - Added ProjectViewTest.java for PROJ-002.
+    - Modified TaskController.java to set default status and associate tasks with projects.
+    - Added findByTitle method to TaskRepository.java.
+    - Added TaskCreationTest.java for TASK-001.
+    - Added TaskAssignmentTest.java for TASK-002.
+    - Added TaskViewByProjectTest.java for TASK-003.
+    - Added TaskStatusUpdateTest.java for TASK-004.
+  Status: Ready for Review
